@@ -1,0 +1,201 @@
+/* Re-use global styles from style.css */
+
+/* --- Celebration Specific Styles --- */
+
+.celebration-container {
+    padding: 2rem;
+    z-index: 10; /* Ensures content is above confetti/fireworks */
+    text-align: center;
+    background: rgba(13, 13, 26, 0.8); /* Slightly darker overlay for contrast */
+    border-radius: 15px;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+    /* High-level entrance animation for the whole container */
+    animation: popIn 1.5s ease-out; 
+}
+
+.grand-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 10vw, 7rem);
+    color: var(--color-primary);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); /* Glowing text */
+    letter-spacing: 5px;
+    margin-bottom: 0;
+    /* Animation for the title */
+    animation: flashText 3s infinite alternate; 
+}
+
+.name-reveal {
+    font-family: var(--font-body);
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: var(--color-secondary);
+    font-weight: 700;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+    /* Subtle delay to reveal the name */
+    animation: fadeIn 2s ease-out 1s forwards; 
+    opacity: 0;
+}
+
+.personal-message {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+    font-weight: 300;
+    /* Delayed, smooth reveal */
+    animation: fadeIn 2s ease-out 2s forwards; 
+    opacity: 0;
+}
+
+.pro-divider {
+    width: 100px;
+    height: 3px;
+    background: var(--color-primary);
+    margin: 2rem auto;
+    border-radius: 5px;
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.signature {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    opacity: 0.8;
+}
+
+/* --- Celebration Animations --- */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes flashText {
+    0% {
+        color: var(--color-primary);
+    }
+    100% {
+        color: #FFFFFF; /* White flash */
+    }
+}
+
+/* The confetti background effect is best achieved with a small JS library, 
+   but we can simulate a colorful background with a subtle gradient effect for pure CSS: */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Use multiple colors to simulate a festive atmosphere */
+    background: radial-gradient(circle, rgba(255, 0, 100, 0.2) 0%, rgba(0, 200, 255, 0.2) 50%, rgba(255, 215, 0, 0.2) 100%);
+    opacity: 0.5;
+    z-index: 5;
+    animation: rotateBackground 30s linear infinite;
+}
+
+@keyframes rotateBackground {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* --- Global Variables (Update for Neon/Holographic Look) --- */
+:root {
+    --color-background: #0A0A1A; /* Deeper Sapphire */
+    --color-primary: #FFD700;   /* Neon Gold/Yellow */
+    --color-accent-holographic: #FF00FF; /* Magenta/Holo Accent */
+    /* ... other variables ... */
+}
+
+.celebration-container {
+    padding: 3rem;
+    z-index: 10;
+    text-align: center;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Frosted border */
+    
+    /* --- GLASSMORHISM EFFECT --- */
+    background: rgba(40, 40, 60, 0.2); 
+    backdrop-filter: blur(15px); /* Key to the glass effect */
+    -webkit-backdrop-filter: blur(15px);
+    
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    animation: popIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother animation curve */
+}
+
+.grand-heading {
+    /* ... (Keep the large size) ... */
+    color: var(--color-primary);
+    /* --- NEON GLOW TEXT --- */
+    text-shadow: 
+        0 0 5px var(--color-primary), 
+        0 0 15px var(--color-primary), 
+        0 0 30px var(--color-accent-holographic);
+    animation: neonFlash 4s infinite alternate; /* More sophisticated flashing */
+}
+
+/* --- PURE CSS CONFETTI GENERATION --- */
+/* We use pseudo-elements on the body to create the confetti layer */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1; /* Below the main content */
+}
+
+/* Base Confetti Layer */
+body::before {
+    /* Create a repeating shadow pattern for confetti */
+    box-shadow: 
+        10px 50px 0 0 #FF00FF, 
+        100px 200px 0 0 #00FFFF, 
+        250px 300px 0 0 #FFFF00, 
+        400px 150px 0 0 #FF00FF, 
+        550px 500px 0 0 #00FFFF; /* Repeat for dozens of spots */
+    
+    background-color: transparent; /* Needed for the box-shadows to show */
+    animation: confettiFall 20s linear infinite;
+}
+
+/* Second Layer for Density and Variety */
+body::after {
+    box-shadow: 
+        -50px 100px 0 0 #FFFF00,
+        -150px 450px 0 0 #FF00FF, 
+        -300px 250px 0 0 #00FFFF, 
+        -500px 50px 0 0 #FFFF00,
+        -700px 400px 0 0 #FF00FF;
+    animation: confettiFall 25s linear infinite reverse; /* Different speed/direction */
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh); /* Starts off screen */
+    }
+    100% {
+        transform: translateY(100vh); /* Ends off screen */
+    }
+}
+
+@keyframes neonFlash {
+    0%, 100% {
+        text-shadow: 0 0 5px var(--color-primary), 0 0 15px var(--color-primary);
+    }
+    50% {
+        text-shadow: 0 0 10px var(--color-accent-holographic), 0 0 40px var(--color-accent-holographic);
+    }
+}

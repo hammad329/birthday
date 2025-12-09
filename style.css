@@ -1,0 +1,111 @@
+/* --- Global Reset & Fonts --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-background: #0D0D1A; /* Deep Navy/Black */
+    --color-primary: #FFD700;   /* Gold Accent */
+    --color-secondary: #EAEAEA; /* Light Grey Text */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Pro tip: Hide scrollbar for a clean look */
+    text-align: center;
+}
+
+/* --- Container and Text Styles --- */
+.container {
+    max-width: 90%;
+    padding: 3rem;
+    border-radius: 15px;
+    /* Optional: subtle background behind text for depth */
+    background: rgba(13, 13, 26, 0.5); 
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.pro-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem); /* Responsive font size */
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    animation: fadeInDown 1.5s ease-out; /* High-level entrance animation */
+}
+
+.pro-subtext {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--color-secondary);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeIn 2s ease-out 0.5s forwards;
+    opacity: 0; /* Starts hidden */
+}
+
+/* --- The Pro Button --- */
+.pro-button-link {
+    text-decoration: none;
+}
+
+.pro-button {
+    background: var(--color-primary);
+    color: var(--color-background);
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* High-level shadow effect */
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); 
+    animation: pulse 1.5s infinite; /* Keeps the friend looking at it */
+}
+
+.pro-button:hover {
+    transform: scale(1.05);
+    /* Subtle glow on hover */
+    box-shadow: 0 0 30px var(--color-primary), 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Pro Animations --- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
