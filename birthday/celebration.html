@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Serene Celebration for You</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="celebration.css"> 
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script> 
+</head>
+<body>
+    
+    <audio id="bday-music" loop autoplay>
+        <source src="ambient_bday_track.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="celebration-container">
+        
+        <h1 class="grand-heading">A Celestial Gift for You</h1>
+        <h2 class="name-reveal">MY DEAR FRIEND AQSA </h2>
+        
+        <div class="photo-frame">
+            <img src="friends_photo.jpg" alt="The Birthday Person" class="birthday-photo">
+        </div>
+
+        <p class="personal-message hidden-message">
+            <span id="revealed-message">You have supported me in every difficulty. You are truly good. You are a true joy. I consider you my true friend from the bottom of my heart. May Allah bless our friendship and grant you all happiness and good fortune.</span>
+            
+            <span id="full-text" style="display:none;">
+               You have supported me in every difficulty. You are truly good. You are a true joy. I consider you my true friend from the bottom of my heart. May Allah bless our friendship and grant you all happiness and good fortune. Happy Birthday.
+            </span>
+        </p>
+        
+        <div class="pro-divider"></div>
+        <p class="signature">With endless peace   -   YOUR LOVING FREIND HAMMAD</p>
+    </div>
+
+    <script>
+        // Function for the elegant Typing Reveal effect
+        function typeWriter(text, i, fnCallback) {
+            const messageElement = document.getElementById('revealed-message');
+            if (i < (text.length)) {
+                messageElement.innerHTML = text.substring(0, i + 1);
+                setTimeout(function() {
+                    typeWriter(text, i + 1, fnCallback);
+                }, 40); // 40ms per character for a smooth speed
+            }
+        }
+
+        // Function for the Floating Particles (replaces chaotic confetti)
+        function runAmbientParticles() {
+            confetti({
+                particleCount: 1, // Launch one particle at a time
+                spread: 10,
+                startVelocity: -5, // Negative velocity makes them float upwards
+                gravity: -0.1, // Slight negative gravity keeps them aloft
+                origin: { x: 0.5, y: 1.0 }, // Starts from the bottom center
+                colors: ['#00FFFF', '#FFD700', '#FFFFFF']
+            });
+        }
+        
+        function launchSereneExperience() {
+            // Get the full message text from the hidden span
+            const fullMessage = document.getElementById('full-text').innerText.trim();
+            document.querySelector('.personal-message').classList.remove('hidden-message');
+
+            // 1. Start the Typing Reveal
+            typeWriter(fullMessage, 0, function() {});
+
+            // 2. Start Continuous Ambient Particles
+            setInterval(runAmbientParticles, 500); // Fire a new particle every 0.5 second
+            
+            // 3. Attempt Audio Play (Most browsers require a user click, but we try)
+            document.getElementById('bday-music').play().catch(e => console.log("Audio requires user interaction."));
+        }
+
+        window.onload = launchSereneExperience;
+    </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* --- Global Reset & Fonts --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-background: #0D0D1A; /* Deep Navy/Black */
+    --color-primary: #FFD700;   /* Gold Accent */
+    --color-secondary: #EAEAEA; /* Light Grey Text */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Pro tip: Hide scrollbar for a clean look */
+    text-align: center;
+}
+
+/* --- Container and Text Styles --- */
+.container {
+    max-width: 90%;
+    padding: 3rem;
+    border-radius: 15px;
+    /* Optional: subtle background behind text for depth */
+    background: rgba(13, 13, 26, 0.5); 
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.pro-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem); /* Responsive font size */
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    animation: fadeInDown 1.5s ease-out; /* High-level entrance animation */
+}
+
+.pro-subtext {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--color-secondary);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeIn 2s ease-out 0.5s forwards;
+    opacity: 0; /* Starts hidden */
+}
+
+/* --- The Pro Button --- */
+.pro-button-link {
+    text-decoration: none;
+}
+
+.pro-button {
+    background: var(--color-primary);
+    color: var(--color-background);
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* High-level shadow effect */
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); 
+    animation: pulse 1.5s infinite; /* Keeps the friend looking at it */
+}
+
+.pro-button:hover {
+    transform: scale(1.05);
+    /* Subtle glow on hover */
+    box-shadow: 0 0 30px var(--color-primary), 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Pro Animations --- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* --- V5.0 Zen Aesthetic Variables --- */
+:root {
+    --color-background: #0A0020; /* Deep Indigo */
+    --color-primary: #E6E6FA;   /* Lavender/Soft White for main text */
+    --color-gold-soft: #FFC064; /* Champagne Gold for accents */
+    --color-secondary: #EAEAEA; /* Light Grey Text */
+    --color-shadow-deep: #000000;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* --- Global Reset & Body (Zen Starfield Background) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+    text-align: center;
+    
+    /* Hypnotic Starfield/Aurora Background */
+    background: radial-gradient(circle at 70% 30%, #4B0082 0%, #0A0020 70%); 
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* --- Page 1 (index.html) Styles --- */
+.container {
+    max-width: 90%;
+    padding: 3rem;
+    border-radius: 15px;
+    background: rgba(13, 13, 26, 0.5); 
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.pro-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem); 
+    color: var(--color-gold-soft);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    animation: fadeInDown 1.5s ease-out; 
+}
+
+.pro-subtext {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--color-secondary);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeIn 2s ease-out 0.5s forwards;
+    opacity: 0; 
+}
+
+.pro-button {
+    background: var(--color-gold-soft);
+    color: var(--color-background);
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 192, 100, 0.4); 
+    animation: pulse 1.5s infinite; 
+}
+
+.pro-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px var(--color-gold-soft), 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Page 2 (celebration.html) Styles --- */
+
+/* --- Container: Crystal Glassmorphism --- */
+.celebration-container {
+    padding: 3rem;
+    z-index: 10;
+    text-align: center;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    
+    background: rgba(255, 255, 255, 0.05); /* Very light background */
+    backdrop-filter: blur(20px); 
+    -webkit-backdrop-filter: blur(20px);
+    
+    box-shadow: 0 0 50px rgba(75, 0, 130, 0.5); /* Ambient Indigo Glow */
+    animation: popIn 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+    transform: perspective(1000px) rotateX(1deg); /* Subtle 3D tilt */
+}
+
+/* --- Heading: Elegant Aurora Glow --- */
+.grand-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 10vw, 7rem);
+    color: var(--color-gold-soft);
+    
+    text-shadow: 
+        0 0 5px var(--color-primary), 
+        0 0 15px var(--color-primary), 
+        0 0 40px rgba(255, 255, 255, 0.5); 
+    animation: pulseGlow 5s infinite alternate; 
+    letter-spacing: 5px;
+    margin-bottom: 0;
+}
+
+.name-reveal {
+    font-family: var(--font-body);
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: var(--color-secondary);
+    font-weight: 700;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+    animation: fadeIn 2s ease-out 1s forwards; 
+    opacity: 0;
+}
+
+/* --- Personalized Message & Typing Effect --- */
+.personal-message {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+    font-weight: 300;
+    /* Styles for the typewriter effect */
+    border-right: 2px solid var(--color-primary); /* Simulates cursor */
+    white-space: pre-line;
+    overflow: hidden;
+    /* Optional: Animate the cursor blink if using pure CSS typing */
+}
+
+.hidden-message {
+    opacity: 1; /* Message container is visible */
+    border-right: 2px solid transparent; /* Hide initial cursor */
+}
+
+/* --- Photo Frame --- */
+.photo-frame {
+    width: 150px;
+    height: 150px;
+    margin: 2rem auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--color-gold-soft); 
+    box-shadow: 0 0 25px rgba(255, 192, 100, 0.8);
+    opacity: 0;
+    transform: scale(0.5);
+    animation: scaleIn 1.5s ease-out 1.5s forwards; 
+}
+
+.birthday-photo {
+    width: 100%;
+    height: 170%;
+    object-fit: cover;
+}
+
+.pro-divider {
+    width: 100px;
+    height: 3px;
+    background: var(--color-primary);
+    margin: 2rem auto;
+    border-radius: 5px;
+    box-shadow: 0 0 15px var(--color-primary);
+}
+
+.signature {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--color-gold-soft);
+    opacity: 0.8;
+}
+
+/* --- Core Animations --- */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 0 25px rgba(255, 192, 100, 0.6); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scaleIn {
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary); }
+    100% { text-shadow: 0 0 5px var(--color-primary), 0 0 35px var(--color-primary); }
+}

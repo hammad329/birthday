@@ -1,0 +1,60 @@
+/* --- V5.0 Zen Aesthetic --- */
+:root {
+    --color-background: #0A0020; /* Deep Indigo */
+    --color-primary: #E6E6FA;   /* Lavender/Soft White */
+    --color-gold-soft: #FFC064; /* Champagne Gold */
+}
+
+/* --- Hypnotic Starfield/Aurora Background (Replaces Grid) --- */
+body {
+    background-color: var(--color-background);
+    /* Soft, shifting light source */
+    background: radial-gradient(circle at 70% 30%, #4B0082 0%, #0A0020 70%); 
+    background-attachment: fixed;
+}
+
+/* --- Container: Crystal Glassmorphism --- */
+.celebration-container {
+    /* ... (Keep padding, border-radius) ... */
+    background: rgba(255, 255, 255, 0.05); /* Very light background */
+    backdrop-filter: blur(20px); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    box-shadow: 0 0 50px rgba(75, 0, 130, 0.5); /* Ambient Indigo Glow */
+    /* ... (Keep popIn animation) ... */
+}
+
+/* --- Heading: Elegant Aurora Glow --- */
+.grand-heading {
+    /* ... (Keep existing size/font) ... */
+    color: var(--color-gold-soft);
+    
+    /* Soft, ethereal glow */
+    text-shadow: 
+        0 0 5px var(--color-primary), 
+        0 0 15px var(--color-primary), 
+        0 0 40px rgba(255, 255, 255, 0.5); 
+    animation: pulseGlow 5s infinite alternate; /* Slow, gentle glow */
+}
+
+/* --- Message & Signature --- */
+.personal-message {
+    /* Hide the cursor for the typing effect */
+    border-right: 2px solid transparent; 
+    white-space: pre-line; /* Essential for typewriter effect spacing */
+    overflow: hidden; /* Essential for typewriter effect */
+    /* ... (Keep font size) ... */
+}
+
+.hidden-message {
+    opacity: 0;
+}
+
+/* --- Custom Animation for Peaceful Glow --- */
+@keyframes pulseGlow {
+    0% {
+        text-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary);
+    }
+    100% {
+        text-shadow: 0 0 5px var(--color-primary), 0 0 35px var(--color-primary);
+    }
+}
